@@ -51,6 +51,7 @@ modules:
       cxxflags-override: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_FLAGS=-fexceptions
       - -DENABLE_ALSA=OFF
       - -DENABLE_SDL=ON
       - -DENABLE_EVDEV=ON

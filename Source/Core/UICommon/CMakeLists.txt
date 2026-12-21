@@ -68,3 +68,4 @@ if(MSVC)
   # Add precompiled header
   target_link_libraries(uicommon PRIVATE use_pch)
 endif()
+set_source_files_properties(ForkProfile.cpp PROPERTIES COMPILE_OPTIONS "-fexceptions")
