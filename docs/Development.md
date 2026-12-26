@@ -1,32 +1,21 @@
 # Building Better Wii Menu DE
 
-The Windows build uses CMake, Ninja, a Windows 10.0.22621 or newer SDK, and the Microsoft compiler and runtime packages pinned in `Tools/fork-msvc-lock.json`. Initialize submodules before building:
+this is a very half-assed build guide i apologize
 
-```powershell
-git submodule update --init --recursive
-python Tools/setup_fork_compiler.py
+1. clone repo  
 ```
-
-From a Visual Studio developer command prompt with the Windows SDK available:
-
-```bat
-build_fork.cmd
-build-candidate\Binaries\Tests\tests.exe
+git clone https://github.com/DamiansStupidCodeLMAO/Better-Wii-Menu-DE-Flatpak
+```  
+and enter the folder  
 ```
-
-Run the packaging checks and create the download:
-
-```powershell
-python -m unittest discover -s Tools/tests -p test_package_fork.py -v
-python Tools/package_fork.py
+cd Better-Wii-Menu-DE-Flatpak
 ```
-
-The packager creates one versioned ZIP under `dist/`, containing `BetterWiiMenuDE.exe`, required release libraries, system data, licenses, and setup instructions. It rejects missing dependencies, development files, and existing output paths. The archive's build manifest records its source revision and payload hashes. Keep diagnostics and test profiles outside the download.
-
-The Windows GitHub Actions workflow builds the app, runs the C++ and packaging tests, and uploads the application ZIP. Build logs and test results are retained as a separate diagnostic artifact. The workflow does not publish a GitHub release automatically.
-
-## Runtime checks
-
-The helpers `Tools/fork_gui_smoke.py`, `Tools/fork_runtime_smoke.py`, and `Tools/fork_autolaunch_smoke.py` exercise setup, channel launching, and optional startup. Use disposable profiles and your own game files; the helpers contain no games or personal Wii data. Check each script's arguments and profile requirements before running it.
-
-Previous runtime checks covered Wii Menu 4.3U, Mario Kart Wii, and the USA/Asia Mario Party 9 disc. Capacity tests use synthetic candidates and repeated icons, so they do not establish compatibility with a full menu of distinct games. Additional Windows installations, games, controllers, and menu regions still need coverage.
+2. build for local install  
+```
+flatpak-builder --user --install --force-clean build-dir ./Flatpak/org.DolphinEmu.dolphin-emu.yml
+```
+   or as a flatpak bundle using a repo:  
+```
+flatpak-builder --force-clean --repo=repo build-dir org.DolphinEmu.dolphin-emu.yml
+flatpak build-bundle repo dolphin-emu.flatpak org.DolphinEmu.dolphin-emu
+```
