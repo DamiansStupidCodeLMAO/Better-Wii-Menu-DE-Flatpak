@@ -16,6 +16,6 @@ flatpak-builder --user --install --force-clean build-dir ./Flatpak/org.DolphinEm
 ```
    or as a flatpak bundle using a repo:  
 ```
-flatpak-builder --force-clean --repo=repo build-dir org.DolphinEmu.dolphin-emu.yml
+flatpak-builder --force-clean --repo=repo build-dir ./Flatpak/org.DolphinEmu.dolphin-emu.yml
 flatpak build-bundle repo dolphin-emu.flatpak org.DolphinEmu.dolphin-emu
 ```
